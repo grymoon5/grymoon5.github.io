@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { projects } from '../site';
+---
+<BaseLayout title="Work" description="Selected software, operational tooling, healthcare, and data engineering work by Aishwarya Elango.">
+  <main>
+    <header class="page-header page-header-editorial"><p class="section-label">Work / Selected projects</p><h1 class="section-title">Systems built around the problem.</h1><p class="section-intro">A selection of production work and clearly labelled prototypes. Each project starts with the operational or human problem, then explains the engineering response.</p></header>
+    <section class="section-wide work-list">
+      {projects.map((project, index) => <article class="work-case">
+        <div class="work-case-index">{String(index + 1).padStart(2, '0')}</div>
+        <header><p class="project-status">{project.status}</p><h2>{project.title}</h2></header>
+        <dl><div><dt>The problem</dt><dd>{project.problem}</dd></div><div><dt>My contribution</dt><dd>{project.contribution}</dd></div><div><dt>Outcome</dt><dd>{project.outcome}</dd></div></dl>
+        {'href' in project && project.href && <a class="text-link" href={project.href} target="_blank" rel="noopener">{project.linkLabel} →</a>}
+      </article>)}
+    </section>
+  </main>
+</BaseLayout>
