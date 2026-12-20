@@ -1,0 +1,35 @@
+---
+import TalkCard from './TalkCard.astro';
+const { talks, label = 'Featured talks and interviews' } = Astro.props;
+const helpId = `carousel-help-${talks[0]?.id ?? 'speaking'}`.replace(/[^a-z0-9-]/gi, '-');
+---
+<div class="speaking-carousel" data-carousel>
+  <div class="carousel-controls">
+    <p id={helpId}>Scroll, swipe, or use the arrow keys to explore.</p>
+    <div>
+      <button type="button" data-carousel-previous aria-label="Show previous speaking item"><span aria-hidden="true">←</span></button>
+      <button type="button" data-carousel-next aria-label="Show next speaking item"><span aria-hidden="true">→</span></button>
+    </div>
+  </div>
+  <div class="carousel-track" data-carousel-track tabindex="0" role="region" aria-label={label} aria-describedby={helpId}>
+    {talks.map((talk) => <TalkCard talk={talk} />)}
+  </div>
+</div>
+<script>
+  document.querySelectorAll('[data-carousel]:not([data-carousel-ready])').forEach((carousel) => {
+    carousel.setAttribute('data-carousel-ready', '');
+    const track = carousel.querySelector('[data-carousel-track]');
+    const previous = carousel.querySelector('[data-carousel-previous]');
+    const next = carousel.querySelector('[data-carousel-next]');
+    if (!(track instanceof HTMLElement)) return;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const move = (direction) => track.scrollBy({ left: direction * Math.max(280, track.clientWidth * .78), behavior: reduced ? 'auto' : 'smooth' });
+    previous?.addEventListener('click', () => move(-1));
+    next?.addEventListener('click', () => move(1));
+    track.addEventListener('keydown', (event) => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      move(event.key === 'ArrowLeft' ? -1 : 1);
+    });
+  });
+</script>

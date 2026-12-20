@@ -1,0 +1,24 @@
+---
+import { site } from '../../site';
+import MediaPlaceholder from '../ui/MediaPlaceholder.astro';
+const profileLinks = site.socials.filter(({ label }) => ['GitHub', 'LinkedIn'].includes(label));
+---
+<section class="hero-split wide-shell" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <p class="hero-kicker">Hello, I’m</p>
+    <h1 id="hero-title">Aishwarya Elango.</h1>
+    <p class="hero-role">Software engineer building full-stack applications and practical tools, with a growing focus on digital health.</p>
+    <p class="hero-summary">I work across applications, automation and data-driven tools, with a growing professional focus on healthtech. I’m interested in the point where engineering, product thinking and operations meet.</p>
+    <div class="hero-actions">
+      <a class="button button-primary" href="/work">Explore my work</a>
+      <a class="button button-secondary" href={`mailto:${site.email}?subject=Engineering%20opportunity`}>Start a conversation</a>
+    </div>
+    <nav class="hero-links" aria-label="Professional profiles">
+      {profileLinks.map(({ label, href }) => <a href={href} target="_blank" rel="noopener">{label}</a>)}
+    </nav>
+  </div>
+  <div class="hero-portrait">
+    <div class="portrait-accent" aria-hidden="true"></div>
+    <MediaPlaceholder label="Homepage portrait — replace with an approved photograph of Aishwarya" aspectRatio="4/5" type="Portrait placeholder" />
+  </div>
+</section>

@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../site';
+const enquiries = [
+  ['Engineering opportunities', 'Engineering opportunity', 'Roles and technical projects where close problem-solving matters.'],
+  ['Selected project work', 'Operational challenge', 'Internal tools, workflow analysis, automation and open-source developer experience.'],
+  ['Speaking invitations', 'Speaking invitation', 'Conference talks, workshops, panels and practical technical education.'],
+  ['Community collaborations', 'Community collaboration', 'Partnerships supporting developers and public-interest technology.'],
+];
+---
+<BaseLayout title="Contact" description="Contact Aishwarya Elango about engineering, selected technical projects, speaking or community collaboration.">
+  <main id="main-content"><header class="page-hero wide-shell"><p class="eyebrow">Contact</p><h1>Start with the context.</h1><p>A short note about the problem, opportunity or audience is enough. A polished brief is not required.</p></header><section class="page-section section-tint"><div class="wide-shell enquiry-grid">{enquiries.map(([title, subject, description]) => <a class="enquiry-card" href={`mailto:${site.email}?subject=${encodeURIComponent(subject)}`}><span class="card-label">Email enquiry</span><h2>{title}</h2><p>{description}</p><span class="text-link">Write to me →</span></a>)}</div></section></main>
+</BaseLayout>

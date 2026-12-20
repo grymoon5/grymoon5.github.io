@@ -1,0 +1,9 @@
+---
+import MediaPlaceholder from '../ui/MediaPlaceholder.astro';
+const { record } = Astro.props;
+const image = record.data.image;
+---
+<article class="recognition-card">
+  {image && <MediaPlaceholder label={image.alt} aspectRatio={image.aspectRatio ?? '4/3'} type="Recognition image placeholder" />}
+  <div><p class="card-label">{record.data.result} · {record.data.year}</p><h3>{record.data.name}</h3><p>{record.data.organisation}</p><a class="text-link" href={record.data.verificationUrl} target="_blank" rel="noopener">Verify recognition <span aria-hidden="true">↗</span></a></div>
+</article>

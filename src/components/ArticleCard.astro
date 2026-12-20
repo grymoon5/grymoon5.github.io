@@ -32,7 +32,6 @@ const thumbnail = post?.data?.coverImage ?? fallbackThumbnail;
           {pubDate.toLocaleDateString('en-SG', { month: 'short', day: 'numeric', year: 'numeric' })}
         </time>
       )}
-      <span data-view-slug={slug} data-view-mode="get">views loading</span>
     </div>
     <h3 class="article-title">{title}</h3>
     <p class="article-summary">{summary}</p>

@@ -1,120 +1,70 @@
-# Articles by Aishwarya
+# Aishwarya Elango — Personal Website
 
-My personal publication for writing about full-stack engineering, geospatial systems, community tools, and career lessons.
+An engineering-first personal website and editorial publication built with Astro and TypeScript.
 
-**Live site:** [grymoon5.github.io](https://grymoon5.github.io/)
+**Live site:** <https://grymoon5.github.io/>
 
-## About the project
+## What the site contains
 
-This is a custom Astro publication designed around my work as a geospatial software engineer and technical writer. It includes:
+- Selected software engineering work and clearly labelled prototypes
+- Technical writing with stable public article URLs
+- Conference talks, interviews and speaking invitations
+- Verified SpotMe media coverage
+- Recognition records that remain unpublished until fully verified
+- Light and dark themes with reduced-motion support
 
-- Case studies that break down geospatial and engineering concepts
-- Build in Public notes from tools and systems I am developing
-- Career Notes about hiring, confidence, and professional growth
-- #SpotMe recordings from talks, panels, and community sessions
-- Light and dark themes
-- Article view counts and an RSS feed
+## Technology
 
-The Midnight Contour visual system uses warm timber black, dark bark, paper white, copper, and olive. Space Mono leads the interface, Inter carries body copy, and JetBrains Mono handles article metadata and spatial coordinates.
-
-## Built with
-
-- [Astro](https://astro.build/)
-- Markdown and MDX content collections
+- Astro 7 with static output
 - TypeScript
-- Tailwind CSS
-- GitHub Actions
-- GitHub Pages
+- Markdown/MDX content collections
+- Tailwind CSS 4 tooling with a custom semantic CSS system
+- GitHub Actions and GitHub Pages
+- RSS and sitemap generation
 
-## Run locally
+No server runtime, analytics service, booking platform or content-management service is required.
 
-Install [Node.js](https://nodejs.org/) 24 or later, then run:
+## Local development
+
+Install Node.js 24 or later, then run:
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-Astro will print the local development URL in the terminal.
-
-Other useful commands:
+Production validation:
 
 ```bash
-npm run build
-npm run preview
+npm run check
 ```
 
-## Publish an article
+`npm run check` builds the static site and validates protected routes, internal references, metadata, alt attributes, publication gates and core colour contrast.
 
-Create a Markdown or MDX file in `src/content/blog/`:
-
-```yaml
----
-title: Your article title
-description: A one-line summary shown on the article card.
-pubDate: 2026-08-05
-category: build-in-public
-tags:
-  - JavaScript
-  - Supabase
-coverImage: /images/your-article-cover.jpg
-coverAlt: A concise description of the cover image
-featured: false
-draft: false
----
-```
-
-Valid categories are:
-
-- `case-studies`
-- `build-in-public`
-- `career`
-
-Articles are sorted by publication date, newest first. Set `draft: true` to exclude an unfinished article from the website and RSS feed.
-
-Place article images in `public/images/` and reference them from Markdown like this:
-
-```md
-![Description of the image](/images/your-image.jpg)
-```
-
-See [CONTENT_GUIDE.md](CONTENT_GUIDE.md) for the complete content workflow.
-
-## Project structure
+## Content structure
 
 ```text
-src/
-  components/       Reusable article and page components
-  content/blog/     Markdown and MDX articles
-  layouts/          Shared page and article layouts
-  pages/            Website routes and RSS feed
-  site.ts           Navigation, social links, talks, and site metadata
-  styles.css        Global theme and responsive styles
-public/images/      Portrait, covers, and article images
-.github/workflows/  GitHub Pages deployment workflow
+src/content/
+  blog/          Existing articles; filenames determine public article IDs
+  projects/      Production work, prototypes and work in progress
+  talks/         Talks, workshops, panels, interviews and mentoring
+  media/         SpotMe and other media coverage
+  recognition/   Awards, finalist records and nominations
 ```
 
-## Deployment
+Do not rename existing blog files without a migration plan: their generated IDs are part of public `/blog/...` URLs.
 
-Every push to the `main` branch starts the GitHub Actions workflow in `.github/workflows/deploy.yml`. The workflow installs dependencies, builds the static Astro site, and deploys the generated `dist/` directory to GitHub Pages.
+See [CONTENT_GUIDE.md](CONTENT_GUIDE.md) for schemas, evidence rules and asset replacement instructions. See [docs/WEBSITE_REVAMP_SPEC.md](docs/WEBSITE_REVAMP_SPEC.md) for the approved design and implementation specification.
 
-```bash
-git add .
-git commit -m "Publish new article"
-git push origin main
-```
+## Routes and deployment
 
-Deployment progress is available under the repository's **Actions** tab.
+Protected public routes are recorded in [docs/ROUTE_BASELINE.md](docs/ROUTE_BASELINE.md).
+
+Pull requests run `.github/workflows/validate.yml`. Pushes to `main` run the GitHub Pages deployment workflow. Changes must be reviewed before they are merged or deployed.
 
 ## Author
 
 **Aishwarya Elango**
 
-Full-Stack Engineer (Geospatial), Community & Programs Lead at Women Devs SG, and Technical Writer.
-
-- [LinkedIn](https://www.linkedin.com/in/aishwarya-elango/)
-- [Women Devs SG](https://womendevssg.netlify.app/)
-
-## License
-
-Copyright (c) 2026 Aishwarya Elango. All rights reserved.
+- <https://github.com/grymoon5>
+- <https://www.linkedin.com/in/aishwarya-elango/>

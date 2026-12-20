@@ -1,0 +1,10 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import MediaPlaceholder from '../components/ui/MediaPlaceholder.astro';
+import RecognitionCard from '../components/recognition/RecognitionCard.astro';
+const recognition = await getCollection('recognition', ({ data }) => !data.draft);
+---
+<BaseLayout title="About" description="About Aishwarya Elango, a software engineer working across applications, automation, data and technical communities.">
+  <main id="main-content"><header class="page-hero wide-shell"><p class="eyebrow">About</p><h1>Engineering with an operational point of view.</h1><p>I build software with attention to the people, processes and constraints around it.</p></header><section class="page-section section-tint"><div class="wide-shell about-page-grid"><MediaPlaceholder label="About-page portrait — replace with an approved photograph of Aishwarya" aspectRatio="4/5" type="Portrait placeholder"/><div class="publication-prose"><p>I’m a software engineer working across web applications, backend services, APIs, automation and data systems. My current professional direction includes healthtech, where technical decisions are inseparable from trust, accessibility and real operational needs.</p><p>Alongside engineering, I maintain open-source community infrastructure, write about what I learn and share practical technical knowledge through talks and workshops.</p><h2>What shapes my work</h2><ul><li>Solving real problems before optimising for impressive technology.</li><li>Building maintainable systems that other people can understand and contribute to.</li><li>Supporting women and early-career developers through accessible technical communities.</li><li>Learning through experimentation, documentation and public reflection.</li></ul></div></div></section>{recognition.length > 0 && <section class="page-section"><div class="wide-shell"><p class="eyebrow">Recognition</p><h2>Verified awards and nominations.</h2><div class="recognition-grid">{recognition.map((record) => <RecognitionCard record={record} />)}</div></div></section>}</main>
+</BaseLayout>

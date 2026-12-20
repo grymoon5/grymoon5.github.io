@@ -1,0 +1,14 @@
+---
+import MediaPlaceholder from '../ui/MediaPlaceholder.astro';
+const { talk } = Astro.props;
+const thumbnail = talk.data.videoThumbnail;
+const label = thumbnail?.alt ?? `Video thumbnail placeholder for ${talk.data.title}`;
+---
+{talk.data.recordingUrl ? (
+  <a class="video-thumbnail" href={talk.data.recordingUrl} target="_blank" rel="noopener" aria-label={`Watch ${talk.data.title}`}>
+    <MediaPlaceholder label={label} aspectRatio={thumbnail?.aspectRatio ?? '16/9'} type="Video thumbnail placeholder" />
+    <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 7 8 5-8 5Z"></path></svg></span>
+  </a>
+) : (
+  <MediaPlaceholder label={label} aspectRatio={thumbnail?.aspectRatio ?? '16/9'} type="Video thumbnail placeholder" />
+)}
