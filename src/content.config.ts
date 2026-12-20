@@ -35,7 +35,7 @@ const projectsCollection = defineCollection({
   schema: z.object({
     title: z.string(),
     summary: z.string(),
-    status: z.enum(['production', 'prototype', 'in-progress', 'archived']),
+    status: z.enum(['production', 'beta', 'prototype', 'in-progress', 'archived']),
     role: z.string(),
     problem: z.string(),
     contribution: z.string(),

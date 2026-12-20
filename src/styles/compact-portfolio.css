@@ -13,6 +13,11 @@
 .compact-carousel-controls button[aria-disabled="true"] { opacity: .55; }
 .compact-about p { max-width: 75ch; }
 .compact-writing .article-card { min-height: 0; box-shadow: none; border-radius: .65rem; }
+.compact-writing .article-grid { align-items: start; }
+.compact-writing .writing-heading { padding-block: clamp(1.75rem, 4vw, 3.25rem) 1rem; }
+.compact-writing .writing-heading h1 { margin: 0; font-size: clamp(2rem, 4vw, 3.25rem); }
+.compact-card .project-diagram { object-fit: contain; background: #fafafc; }
+.project-maturity { text-transform: capitalize; }
 .compact-writing .article-card:hover { transform: none; }
 .compact-writing .article-card-body { padding: 1rem; }
 .compact-writing .article-thumb { aspect-ratio: 16/9; }

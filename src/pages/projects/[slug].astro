@@ -1,0 +1,32 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+export async function getStaticPaths() {
+  const projects = await getCollection('projects', ({ data }) => !data.draft);
+  return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
+}
+const { project } = Astro.props;
+const { data } = project;
+const { Content } = await render(project);
+const cover = data.cover && !data.cover.placeholder ? data.cover : undefined;
+---
+<BaseLayout title={data.title} description={data.summary}>
+  <main id="main-content" class="publication-shell publication-prose">
+    <a href="/work">All projects</a>
+    <header class="post-header">
+      <p class="card-label">{data.status.replace('-', ' ')}</p>
+      <h1>{data.title}</h1>
+      <p>{data.summary}</p>
+    </header>
+    <h2>Problem and context</h2>
+    <p>{data.problem}</p>
+    <h2>My role and contribution</h2>
+    <p><strong>{data.role}</strong></p>
+    <p>{data.contribution}</p>
+    {data.technologies.length > 0 && <><h2>Technology</h2><ul>{data.technologies.map((item) => <li>{item}</li>)}</ul></>}
+    {data.outcome && <><h2>Outcome and maturity</h2><p>{data.outcome}</p></>}
+    {cover && <figure><img src={cover.src} alt={cover.alt} loading="lazy" /><figcaption>{cover.alt}</figcaption></figure>}
+    {project.id === 'women-devs-sg-operations-portal' && <><h2>Architecture and related writing</h2><Content /></>}
+    {data.evidenceLinks.length > 0 && <><h2>Sources</h2><ul>{data.evidenceLinks.map(({ label, url }) => <li><a href={url}>{label}</a></li>)}</ul></>}
+  </main>
+</BaseLayout>

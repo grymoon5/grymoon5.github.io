@@ -31,6 +31,7 @@
 .editorial-home[data-edition="bold"] { --hero-plane: #dfd0fa; --portrait-plane: #6941c6; }
 [data-theme="dark"] .editorial-home[data-edition="bold"] { --hero-plane: #2b1f52; --portrait-plane: #6941c6; }
 .editorial-masthead { background: var(--hero-plane); }
+.editorial-home .wide-shell { max-width: 1180px; }
 .editorial-hero { display: grid; gap: 1.75rem; align-items: center; padding-block: clamp(2rem, 4vw, 4rem); }
 .editorial-intro { margin: 0 0 .75rem; font-weight: 700; }
 .editorial-hero h1 { max-width: 24ch; margin: 0; font-size: clamp(2rem, 4vw, 3.55rem); line-height: 1.12; }
