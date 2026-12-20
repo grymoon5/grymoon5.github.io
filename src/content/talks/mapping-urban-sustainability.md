@@ -11,9 +11,9 @@ photo:
   placeholder: true
   aspectRatio: 3/2
 videoThumbnail:
-  src: /images/speaking/mapping-urban-sustainability/video.webp
-  alt: Placeholder for the approved recording thumbnail
-  placeholder: true
+  src: https://i.ytimg.com/vi/t5Jt9AWRKt4/hqdefault.jpg
+  alt: Official CityJS recording thumbnail
+  placeholder: false
   aspectRatio: 16/9
 featured: true
 order: 1

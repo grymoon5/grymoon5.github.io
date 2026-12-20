@@ -4,7 +4,8 @@ export const site = {
   email: 'eaishwarya273@gmail.com', profileImage: '/images/profile-placeholder.svg', url: 'https://grymoon5.github.io',
   nav: [
     { label: 'Work', href: '/work' }, { label: 'Writing', href: '/writing' },
-    { label: 'Speaking', href: '/speaking' }, { label: 'About', href: '/about' }, { label: 'Contact', href: '/contact' },
+    { label: 'Speaking', href: '/speaking' }, { label: 'Awards & Media', href: '/recognition' },
+    { label: 'About', href: '/about' }, { label: 'Contact', href: '/contact' },
   ],
   socials: [
     { label: 'GitHub', href: 'https://github.com/grymoon5' },
