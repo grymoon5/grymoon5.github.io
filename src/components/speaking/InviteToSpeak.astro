@@ -1,0 +1,22 @@
+---
+import { site } from '../../site';
+const topics = [
+  'Engineering for operational workflows',
+  'Open-source contributor experience and maintainability',
+  'Geospatial JavaScript and data visualisation',
+  'Technical communities as systems',
+];
+---
+<section class="invite-speaking" aria-labelledby="invite-speaking-title">
+  <div>
+    <p class="eyebrow">Invite me to speak</p>
+    <h2 id="invite-speaking-title">Planning a practical technical session?</h2>
+    <p>I’m open to selected conference talks, workshops, panels and technical education programmes. Share the audience, format and topic you have in mind.</p>
+    <a class="button button-accent" href={`mailto:${site.email}?subject=Speaking%20invitation`}>Discuss a speaking invitation</a>
+  </div>
+  <div class="speaking-topics">
+    <p class="card-label">Suggested topics</p>
+    <ul>{topics.map((topic) => <li>{topic}</li>)}</ul>
+    <p>Topics are starting points and can be adapted to the audience.</p>
+  </div>
+</section>

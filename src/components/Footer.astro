@@ -1,14 +1,11 @@
 ---
 import { site } from '../site';
 ---
-
 <footer class="site-footer">
-  <div class="shell site-footer-inner">
-    <p class="footer-cta">Aishwarya Elango</p>
-    <p class="footer-sub">Software engineer building useful systems around real operational problems.</p>
-    <div class="socials footer-socials">
-      {site.socials.map((social) => <a class="social-link" href={social.href} target="_blank" rel="noopener">{social.label}</a>)}
-    </div>
-    <p class="footer-copy">&copy; 2026 Aishwarya Elango. All rights reserved.</p>
+  <div class="wide-shell footer-grid">
+    <div><a class="footer-name" href="/">{site.name}</a><p>Software engineer building thoughtful systems around real problems.</p></div>
+    <div><p class="footer-label">Explore</p><nav aria-label="Footer navigation">{site.nav.map((item) => <a href={item.href}>{item.label}</a>)}</nav></div>
+    <div><p class="footer-label">Elsewhere</p><nav aria-label="Social links">{site.socials.map((social) => <a href={social.href} target="_blank" rel="noopener">{social.label}</a>)}</nav></div>
   </div>
+  <div class="wide-shell footer-bottom"><span>&copy; 2026 Aishwarya Elango</span><span>Built with Astro · Singapore</span></div>
 </footer>

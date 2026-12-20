@@ -7,7 +7,7 @@ import '../styles.css';
 const {
   title,
   description,
-  image = site.profileImage,
+  image,
   pageType = 'website',
   publishedDate,
   modifiedDate,
@@ -16,7 +16,10 @@ const {
 const pageName = title === site.title ? 'Home' : title;
 const documentTitle = `${pageName} | ${site.name}`;
 const canonicalURL = new URL(Astro.url.pathname, site.url).href;
-const imageURL = new URL(image, site.url).href;
+const imageURL = image ? new URL(image, site.url).href : undefined;
+const verifiedProfileImage = site.profileImage && !site.profileImage.includes('placeholder')
+  ? new URL(site.profileImage, site.url).href
+  : undefined;
 const websiteSchema = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -33,14 +36,14 @@ const websiteSchema = {
       '@id': `${site.url}/#author`,
       name: site.author,
       url: `${site.url}/#about`,
-      image: new URL(site.profileImage, site.url).href,
+      image: verifiedProfileImage,
       sameAs: site.socials.map(({ href }) => href).filter((href) => !href.includes('REPLACE_')),
     },
   ],
 };
 ---
 
-<html lang="en" data-theme="dark">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -54,20 +57,28 @@ const websiteSchema = {
     <meta property="og:title" content={documentTitle} />
     {description && <meta property="og:description" content={description} />}
     <meta property="og:url" content={canonicalURL} />
-    <meta property="og:image" content={imageURL} />
+    {imageURL && <meta property="og:image" content={imageURL} />}
     {publishedDate && <meta property="article:published_time" content={publishedDate} />}
     {modifiedDate && <meta property="article:modified_time" content={modifiedDate} />}
     {pageType === 'article' && <meta property="article:author" content={site.author} />}
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:card" content={imageURL ? 'summary_large_image' : 'summary'} />
     <meta name="twitter:title" content={documentTitle} />
     {description && <meta name="twitter:description" content={description} />}
-    <meta name="twitter:image" content={imageURL} />
+    {imageURL && <meta name="twitter:image" content={imageURL} />}
     <meta name="generator" content={Astro.generator} />
     <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
     {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+    <script is:inline>
+      (() => {
+        document.documentElement.classList.add('js');
+        const saved = localStorage.getItem('theme');
+        const preferred = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = saved || preferred;
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
   </head>
   <body>
     <Header />
@@ -76,19 +87,15 @@ const websiteSchema = {
     <script>
       const root = document.documentElement;
       const toggleBtn = document.querySelector('[data-theme-toggle]');
-      const icon = document.querySelector('[data-theme-icon]');
-
       function applyTheme(theme) {
         root.setAttribute('data-theme', theme);
-        if (icon) icon.textContent = theme === 'dark' ? 'Midnight' : 'Paper';
+        if (toggleBtn) {
+          toggleBtn.setAttribute('aria-pressed', String(theme === 'dark'));
+          toggleBtn.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`);
+        }
       }
 
-      const savedTheme = localStorage.getItem('theme');
-      if (savedTheme) {
-        applyTheme(savedTheme);
-      } else {
-        applyTheme('dark');
-      }
+      applyTheme(root.getAttribute('data-theme') ?? 'light');
 
       toggleBtn?.addEventListener('click', () => {
         const nextTheme = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
@@ -96,23 +103,6 @@ const websiteSchema = {
         localStorage.setItem('theme', nextTheme);
       });
 
-      async function updateArticleViews(el) {
-        const slug = el.dataset.viewSlug;
-        const mode = el.dataset.viewMode ?? 'get';
-        const namespace = 'articles-by-aishwarya';
-        const endpoint = mode === 'hit' ? 'hit' : 'get';
-
-        try {
-          const response = await fetch(`https://api.countapi.xyz/${endpoint}/${namespace}/${slug}`);
-          if (!response.ok) throw new Error('view counter failed');
-          const data = await response.json();
-          el.textContent = `${Number(data.value).toLocaleString()} views`;
-        } catch {
-          el.textContent = 'views unavailable';
-        }
-      }
-
-      document.querySelectorAll('[data-view-slug]').forEach(updateArticleViews);
     </script>
   </body>
 </html>

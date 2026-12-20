@@ -1,13 +1,15 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { site, talks } from '../site';
+import InviteToSpeak from '../components/speaking/InviteToSpeak.astro';
+import SpeakingCarousel from '../components/speaking/SpeakingCarousel.astro';
+const talks = await getCollection('talks', ({ data }) => !data.draft);
+talks.sort((a, b) => a.data.order - b.data.order);
 ---
-<BaseLayout title="Speaking" description="Conference talks, interviews, workshops, and technical education by Aishwarya Elango.">
-  <main>
-    <header class="page-header page-header-editorial"><p class="section-label">Speaking & education</p><h1 class="section-title">Making technical ideas useful and accessible.</h1><p class="section-intro">Conference talks, workshops, interviews, and practical education across software engineering, geospatial technology, open source, and system design.</p></header>
-    <section class="section-wide speaking-list">
-      {talks.map((talk) => <article class="talk-entry"><div><p class="project-status">{talk.format} · {talk.event}</p><h2>{talk.title}</h2></div><p>{talk.description}</p><a class="text-link" href={talk.href} target="_blank" rel="noopener">Watch the session →</a></article>)}
-    </section>
-    <section class="shell section speaking-cta"><p class="section-label">Invite me</p><h2 class="section-title">Planning a practical technical session?</h2><p class="section-intro">I’m available for selected conference talks, workshops, panels, and technical education programmes.</p><a class="btn btn-primary" href={`mailto:${site.email}?subject=Speaking%20invitation`}>Discuss a session</a></section>
+<BaseLayout title="Speaking" description="Conference talks, interviews, workshops and technical education by Aishwarya Elango.">
+  <main id="main-content">
+    <header class="page-hero speaking-hero wide-shell"><p class="eyebrow">Speaking & education</p><h1>Practical technical ideas, shared clearly.</h1><p>I speak about software engineering, open-source maintenance, geospatial technology and the systems behind technical communities.</p></header>
+    <section class="page-section section-tint speaking-showcase"><div class="wide-shell"><div class="section-heading"><div><p class="eyebrow">Selected sessions</p><h2>Talks and conversations</h2><p class="section-intro">Recordings are shown only where a verified link is available. Photographs and thumbnails remain explicitly labelled until approved assets are supplied.</p></div></div><SpeakingCarousel talks={talks} /></div></section>
+    <section class="page-section speaking-invite-section"><div class="wide-shell"><InviteToSpeak /></div></section>
   </main>
 </BaseLayout>

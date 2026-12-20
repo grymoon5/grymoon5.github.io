@@ -1,0 +1,17 @@
+---
+const {
+  label,
+  aspectRatio = '16/10',
+  type = 'Asset placeholder',
+  class: className,
+} = Astro.props;
+---
+<div class:list={['media-placeholder', className]} style={`--placeholder-ratio: ${aspectRatio}`} role="img" aria-label={label}>
+  <svg viewBox="0 0 48 48" aria-hidden="true">
+    <rect x="5" y="8" width="38" height="32" rx="4"></rect>
+    <circle cx="17" cy="19" r="4"></circle>
+    <path d="m9 35 9-9 7 7 5-5 9 7"></path>
+  </svg>
+  <span>{type}</span>
+  <strong>{label}</strong>
+</div>

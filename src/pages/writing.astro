@@ -1,0 +1,11 @@
+---
+import { getCollection } from 'astro:content';
+import ArticleGrid from '../components/ArticleGrid.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { sortNewestFirst } from '../utils/dates';
+const posts = await getCollection('blog', ({ data }) => !data.draft);
+posts.sort(sortNewestFirst);
+---
+<BaseLayout title="Writing" description="Technical writing, engineering case studies and reflections by Aishwarya Elango.">
+  <main id="main-content"><header class="page-hero wide-shell"><p class="eyebrow">Writing</p><h1>Notes from building, learning and leading.</h1><p>Technical essays, case studies and working notes across software engineering, open source, geospatial systems and career development.</p></header><section class="page-section section-tint"><div class="wide-shell"><ArticleGrid posts={posts} layout="vertical" /></div></section></main>
+</BaseLayout>

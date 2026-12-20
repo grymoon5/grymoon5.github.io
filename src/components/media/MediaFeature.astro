@@ -1,0 +1,14 @@
+---
+import MediaPlaceholder from '../ui/MediaPlaceholder.astro';
+const { record } = Astro.props;
+const preview = record.data.preview;
+---
+<article class="media-feature">
+  <MediaPlaceholder label={preview?.alt ?? `Media preview placeholder for ${record.data.title}`} aspectRatio={preview?.aspectRatio ?? '16/9'} type="Media preview placeholder" />
+  <div class="media-feature-copy">
+    <p class="card-label">{record.data.label} · {record.data.outlet} · {record.data.publicationDate.toLocaleDateString('en-SG', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
+    <h3>{record.data.title}</h3>
+    <p>{record.data.description}</p>
+    <div class="media-source-links">{record.data.sourceLinks.map((source) => <a class="text-link" href={source.url} target="_blank" rel="noopener">{source.label} <span aria-hidden="true">↗</span></a>)}</div>
+  </div>
+</article>

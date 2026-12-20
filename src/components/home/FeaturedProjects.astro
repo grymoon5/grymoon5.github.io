@@ -1,0 +1,17 @@
+---
+import MediaPlaceholder from '../ui/MediaPlaceholder.astro';
+const { projects } = Astro.props;
+---
+<div class="featured-projects">
+  {projects.map((project) => (
+    <article class="project-card">
+      <MediaPlaceholder label={project.data.cover?.alt ?? `Project image placeholder for ${project.data.title}`} aspectRatio={project.data.cover?.aspectRatio ?? '16/10'} type="Project visual placeholder" />
+      <div class="project-card-body">
+        <div class="project-card-meta"><span>{project.data.status.replace('-', ' ')}</span></div>
+        <h3>{project.data.title}</h3>
+        <p>{project.data.summary}</p>
+        <a href="/work" class="text-link">Read project overview</a>
+      </div>
+    </article>
+  ))}
+</div>
