@@ -7,18 +7,16 @@ import { sortNewestFirst } from '../utils/dates';
 import '../styles/compact-portfolio.css';
 const posts = await getCollection('blog', ({ data }) => !data.draft);
 posts.sort(sortNewestFirst);
-const topics = [...new Set(posts.flatMap(({ data }) => data.tags))].sort();
 ---
 <BaseLayout title="Writing" description="Technical articles and engineering case studies by Aishwarya Elango.">
   <main id="main-content" class="compact-writing">
-    <header class="page-hero wide-shell"><h1>Technical Writing</h1></header>
+    <header class="page-hero writing-heading wide-shell"><h1>Technical Writing</h1></header>
     <section class="wide-shell">
       <div class="writing-controls" hidden>
         <label>Search articles <input type="search" id="writing-search" /></label>
-        <label>Topic <select id="writing-topic">
-          <option value="">All topics</option>
+        <label>Category <select id="writing-topic">
+          <option value="">All categories</option>
           {Object.entries(categories).map(([id, category]) => <option value={id}>{category.label}</option>)}
-          {topics.map((topic) => <option value={topic}>{topic}</option>)}
         </select></label>
       </div>
       <ArticleGrid posts={posts} genuineOnly />
@@ -39,7 +37,7 @@ const topics = [...new Set(posts.flatMap(({ data }) => data.tags))].sort();
     const keyword = search.value.trim().toLowerCase();
     const matches = cards.filter((card) =>
       (!topic.value || JSON.parse(card.dataset.topics ?? '[]').includes(topic.value)) &&
-      (card.textContent ?? '').toLowerCase().includes(keyword)
+      `${card.textContent ?? ''} ${card.dataset.topics ?? ''}`.toLowerCase().includes(keyword)
     );
     const visible = new Set(matches.slice(0, limit));
     cards.forEach((card) => { card.hidden = !visible.has(card); });
