@@ -6,10 +6,11 @@ const {
   emptyMessage = 'Nothing published yet.',
   layout = 'grid',
   showThumbnails = true,
+  genuineOnly = false,
 } = Astro.props;
 ---
 
 <div class:list={['article-grid', layout === 'vertical' ? 'article-grid-vertical' : 'article-grid-3']}>
-  {posts.map((post) => <ArticleCard post={post} showThumbnail={showThumbnails} />)}
+  {posts.map((post) => <ArticleCard post={post} showThumbnail={showThumbnails} genuineOnly={genuineOnly} />)}
   {posts.length === 0 && <p class="empty-state">{emptyMessage}</p>}
 </div>

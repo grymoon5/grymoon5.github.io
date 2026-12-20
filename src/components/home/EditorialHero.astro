@@ -1,0 +1,25 @@
+---
+import { Image } from 'astro:assets';
+import { site } from '../../site';
+import portrait from '../../../public/images/aishwarya-geospatial-portrait.webp';
+const profiles = site.socials.filter(({ label }) => ['GitHub', 'LinkedIn'].includes(label));
+---
+<section class="editorial-masthead" aria-labelledby="editorial-title">
+  <div class="wide-shell editorial-hero">
+    <div>
+      <p class="editorial-intro">Hey, I'm Aishwarya Elango.</p>
+      <h1 id="editorial-title">Software engineer by day.<br /><span>Community builder by night.</span></h1>
+      <p class="editorial-description">I build software, write about technology, and create opportunities for others to grow in tech. My work spans full-stack engineering, geospatial technology, open source and technical education.</p>
+      <div class="hero-actions">
+        <a href="/work" class="button button-primary">Explore my work</a>
+        <a href="/writing" class="button button-secondary">Read my writing</a>
+      </div>
+      <nav aria-label="Professional profiles" class="editorial-profiles">
+        {profiles.map(({ label, href }) => <a href={href}>{label}</a>)}
+      </nav>
+    </div>
+    <figure class="editorial-portrait">
+      <Image src={portrait} alt="Portrait of Aishwarya Elango" widths={[360, 560, 800]} sizes="(min-width: 800px) 340px, 80vw" loading="eager" />
+    </figure>
+  </div>
+</section>

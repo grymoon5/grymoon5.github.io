@@ -8,7 +8,7 @@ projects.sort((a, b) => a.data.order - b.data.order);
   <main id="main-content">
     <header class="page-header page-header-editorial"><p class="section-label">Work / Selected projects</p><h1 class="section-title">Systems built around the problem.</h1><p class="section-intro">A selection of production work and clearly labelled prototypes. Each project starts with the operational or human problem, then explains the engineering response.</p></header>
     <section class="section-wide work-list">
-      {projects.map((project, index) => <article class="work-case">
+      {projects.map((project, index) => <article class="work-case" id={project.id}>
         <div class="work-case-index">{String(index + 1).padStart(2, '0')}</div>
         <header><p class="project-status">{project.data.status}</p><h2>{project.data.title}</h2></header>
         <dl><div><dt>The problem</dt><dd>{project.data.problem}</dd></div><div><dt>My contribution</dt><dd>{project.data.contribution}</dd></div>{project.data.outcome && <div><dt>Outcome</dt><dd>{project.data.outcome}</dd></div>}</dl>

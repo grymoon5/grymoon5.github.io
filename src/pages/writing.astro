@@ -2,10 +2,59 @@
 import { getCollection } from 'astro:content';
 import ArticleGrid from '../components/ArticleGrid.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { categories } from '../site';
 import { sortNewestFirst } from '../utils/dates';
+import '../styles/compact-portfolio.css';
 const posts = await getCollection('blog', ({ data }) => !data.draft);
 posts.sort(sortNewestFirst);
+const topics = [...new Set(posts.flatMap(({ data }) => data.tags))].sort();
 ---
-<BaseLayout title="Writing" description="Technical writing, engineering case studies and reflections by Aishwarya Elango.">
-  <main id="main-content"><header class="page-hero wide-shell"><p class="eyebrow">Writing</p><h1>Notes from building, learning and leading.</h1><p>Technical essays, case studies and working notes across software engineering, open source, geospatial systems and career development.</p></header><section class="page-section section-tint"><div class="wide-shell"><ArticleGrid posts={posts} layout="vertical" /></div></section></main>
+<BaseLayout title="Writing" description="Technical articles and engineering case studies by Aishwarya Elango.">
+  <main id="main-content" class="compact-writing">
+    <header class="page-hero wide-shell"><h1>Technical Writing</h1></header>
+    <section class="wide-shell">
+      <div class="writing-controls" hidden>
+        <label>Search articles <input type="search" id="writing-search" /></label>
+        <label>Topic <select id="writing-topic">
+          <option value="">All topics</option>
+          {Object.entries(categories).map(([id, category]) => <option value={id}>{category.label}</option>)}
+          {topics.map((topic) => <option value={topic}>{topic}</option>)}
+        </select></label>
+      </div>
+      <ArticleGrid posts={posts} genuineOnly />
+      <p id="writing-results" role="status"></p>
+      <button id="writing-more" class="button button-secondary" type="button" hidden>Load more articles</button>
+      <p><a href="/rss.xml">Subscribe via RSS</a></p>
+    </section>
+  </main>
 </BaseLayout>
+<script>
+  const search = document.querySelector<HTMLInputElement>('#writing-search')!;
+  const topic = document.querySelector<HTMLSelectElement>('#writing-topic')!;
+  const more = document.querySelector<HTMLButtonElement>('#writing-more')!;
+  const results = document.querySelector('#writing-results')!;
+  const cards = [...document.querySelectorAll<HTMLElement>('.compact-writing .article-card')];
+  let limit = 9;
+  const update = () => {
+    const keyword = search.value.trim().toLowerCase();
+    const matches = cards.filter((card) =>
+      (!topic.value || JSON.parse(card.dataset.topics ?? '[]').includes(topic.value)) &&
+      (card.textContent ?? '').toLowerCase().includes(keyword)
+    );
+    const visible = new Set(matches.slice(0, limit));
+    cards.forEach((card) => { card.hidden = !visible.has(card); });
+    results.textContent = matches.length === 0 ? 'No articles match your search.' : `Showing ${visible.size} of ${matches.length} articles.`;
+    more.hidden = matches.length <= limit;
+  };
+  const reset = () => { limit = 9; update(); };
+  search.addEventListener('input', reset);
+  topic.addEventListener('change', reset);
+  more.addEventListener('click', () => {
+    const previousLimit = limit;
+    limit += 9;
+    update();
+    cards.filter((card) => !card.hidden)[previousLimit]?.focus();
+  });
+  document.querySelector<HTMLElement>('.writing-controls')!.hidden = false;
+  update();
+</script>

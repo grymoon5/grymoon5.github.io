@@ -1,0 +1,17 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EvidenceCard from '../components/recognition/EvidenceCard.astro';
+import { award } from '../content/verified-award';
+import '../styles/compact-portfolio.css';
+const media = await getCollection('media', ({ data }) => !data.draft);
+---
+<BaseLayout title="Awards & Media" description="Professional awards and media coverage for Aishwarya Elango.">
+  <main id="main-content">
+    <header class="page-hero wide-shell"><h1>Awards &amp; Media</h1></header>
+    <div class="wide-shell evidence-archive">
+      <EvidenceCard record={award} />
+      {media.map(({ data }) => <EvidenceCard record={{ ...data, organisation: data.outlet, date: data.publicationDate.toLocaleDateString('en-SG', { month: 'long', year: 'numeric', timeZone: 'UTC' }) }} />)}
+    </div>
+  </main>
+</BaseLayout>
