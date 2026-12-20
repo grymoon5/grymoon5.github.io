@@ -15,11 +15,13 @@ const fallbackThumbnail = category === 'case-studies'
   : category === 'build-in-public'
     ? '/images/thumb-build-in-public.svg'
     : '/images/thumb-career-notes.svg';
-const thumbnail = post?.data?.coverImage ?? fallbackThumbnail;
+const thumbnail = post?.data?.coverImage ?? (Astro.props.genuineOnly ? undefined : fallbackThumbnail);
+const readingTime = post?.body ? Math.max(1, Math.ceil(post.body.trim().split(/\s+/).length / 220)) : undefined;
+const topics = [category, ...(post?.data?.tags ?? [])];
 ---
 
-<a class:list={['article-card', { 'article-card-text': !showThumbnail }]} href={`/blog/${slug}`}>
-  {showThumbnail && (
+<a class:list={['article-card', { 'article-card-text': !showThumbnail }]} href={`/blog/${slug}`} data-topics={JSON.stringify(topics)}>
+  {showThumbnail && thumbnail && (
     <div class="article-thumb">
       <img src={thumbnail} alt={post?.data?.coverAlt ?? ''} loading="lazy" />
     </div>
@@ -33,6 +35,7 @@ const thumbnail = post?.data?.coverImage ?? fallbackThumbnail;
         </time>
       )}
     </div>
+    {readingTime && <p class="compact-meta">{readingTime} min read</p>}
     <h3 class="article-title">{title}</h3>
     <p class="article-summary">{summary}</p>
     {post?.data?.tags?.length > 0 && (

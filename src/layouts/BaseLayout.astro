@@ -12,9 +12,10 @@ const {
   publishedDate,
   modifiedDate,
   schema,
+  exactTitle,
 } = Astro.props;
 const pageName = title === site.title ? 'Home' : title;
-const documentTitle = `${pageName} | ${site.name}`;
+const documentTitle = exactTitle ?? `${pageName} | ${site.name}`;
 const canonicalURL = new URL(Astro.url.pathname, site.url).href;
 const imageURL = image ? new URL(image, site.url).href : undefined;
 const verifiedProfileImage = site.profileImage && !site.profileImage.includes('placeholder')

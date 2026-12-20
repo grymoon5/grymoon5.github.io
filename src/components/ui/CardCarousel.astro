@@ -1,0 +1,40 @@
+---
+import '../../styles/compact-portfolio.css';
+const { id, label } = Astro.props;
+---
+<div class="compact-carousel" data-card-carousel>
+  <div class="compact-carousel-controls" hidden>
+    <button type="button" aria-controls={id} aria-label={`Previous items in ${label}`} data-prev>←</button>
+    <button type="button" aria-controls={id} aria-label={`Next items in ${label}`} data-next>→</button>
+  </div>
+  <div id={id} class="compact-track" role="region" tabindex="0" aria-label={label}><slot /></div>
+</div>
+<script>
+  document.querySelectorAll('[data-card-carousel]').forEach((carousel) => {
+    const track = carousel.querySelector<HTMLElement>('.compact-track')!;
+    const controls = carousel.querySelector<HTMLElement>('.compact-carousel-controls')!;
+    const prev = carousel.querySelector<HTMLButtonElement>('[data-prev]')!;
+    const next = carousel.querySelector<HTMLButtonElement>('[data-next]')!;
+    const update = () => {
+      controls.hidden = track.scrollWidth <= track.clientWidth + 1;
+      prev.setAttribute('aria-disabled', String(track.scrollLeft < 1));
+      next.setAttribute('aria-disabled', String(track.scrollLeft >= track.scrollWidth - track.clientWidth - 1));
+    };
+    const move = (direction: number) => {
+      const card = track.firstElementChild;
+      if (!card) return;
+      const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      track.scrollBy({ left: direction * (card.getBoundingClientRect().width + gap), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    };
+    prev.addEventListener('click', () => move(-1));
+    next.addEventListener('click', () => move(1));
+    track.addEventListener('keydown', (event) => {
+      if (event.target !== track || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+      event.preventDefault();
+      move(event.key === 'ArrowLeft' ? -1 : 1);
+    });
+    track.addEventListener('scroll', update, { passive: true });
+    new ResizeObserver(update).observe(track);
+    update();
+  });
+</script>

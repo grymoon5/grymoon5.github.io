@@ -1,0 +1,12 @@
+---
+const { record } = Astro.props;
+---
+<article class="compact-card">
+  <p class="compact-meta">{record.organisation} · {record.date}</p>
+  <h3>{record.title}</h3>
+  {record.distinction && <p><strong>{record.distinction}</strong></p>}
+  <p>{record.description}</p>
+  <div class="compact-links">
+    {record.sourceLinks.map(({ label, url }) => <a href={url}>{label}</a>)}
+  </div>
+</article>
